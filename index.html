@@ -152,24 +152,53 @@
     .logo-aura {
       position: absolute; inset: -30%; z-index: -1; border-radius: 50%; pointer-events: none;
       background: radial-gradient(closest-side, rgba(var(--glow-rgb, var(--accent-rgb)), var(--glow-a1, .55)) 0%, rgba(var(--glow-rgb, var(--accent-rgb)), var(--glow-a2, .18)) 58%, transparent 100%);
-      filter: blur(8px); animation: auraBreathe 5s ease-in-out infinite;
+      animation: auraBreathe 5s ease-in-out infinite;
     }
-    @keyframes auraBreathe { 0%, 100% { opacity: .72; transform: scale(.93); } 50% { opacity: 1; transform: scale(1.07); } }
+    @keyframes auraBreathe { 0%, 100% { opacity: .72; transform: scale(.94); } 50% { opacity: 1; transform: scale(1.06); } }
+    .logo-shadow {
+      position: absolute; left: 10%; right: 10%; bottom: -20px; height: 20px; z-index: -1; border-radius: 50%; pointer-events: none;
+      background: radial-gradient(closest-side, rgba(0,0,0,.5), transparent); animation: shadowPulse 4.6s ease-in-out .9s infinite;
+    }
+    @keyframes shadowPulse { 0%, 100% { transform: scaleX(1); opacity: .95; } 50% { transform: scaleX(.8); opacity: .5; } }
+    .logo-sparks { position: absolute; inset: -8%; overflow: hidden; pointer-events: none; }
+    .logo-sparks i {
+      position: absolute; left: var(--x); top: var(--y); width: 6px; height: 6px; border-radius: 50%; opacity: 0;
+      background: rgb(var(--glow-rgb, var(--accent-rgb))); box-shadow: 0 0 10px 2px rgba(var(--glow-rgb, var(--accent-rgb)), .8);
+      animation: spark 6s ease-in-out infinite; animation-delay: var(--d);
+    }
+    .logo-sparks i:nth-child(1) { --x: 4%; --y: 72%; --d: 0s; }
+    .logo-sparks i:nth-child(2) { --x: 94%; --y: 58%; --d: 1.2s; }
+    .logo-sparks i:nth-child(3) { --x: 10%; --y: 14%; --d: 2.4s; }
+    .logo-sparks i:nth-child(4) { --x: 90%; --y: 18%; --d: 3.1s; }
+    .logo-sparks i:nth-child(5) { --x: 48%; --y: 6%; --d: 4s; }
+    .logo-sparks i:nth-child(6) { --x: 3%; --y: 42%; --d: 4.8s; }
+    .logo-sparks i:nth-child(7) { --x: 95%; --y: 88%; --d: 5.4s; }
+    @keyframes spark { 0% { opacity: 0; transform: translateY(10px) scale(.4); } 25% { opacity: .95; } 60% { opacity: .55; } 100% { opacity: 0; transform: translateY(-40px) scale(1); } }
+    .logo-stage:not([data-anim="full"]) .logo-sparks { display: none; }
+    .logo-ring::before { will-change: transform; }
+    .logo-inner { box-shadow: inset 0 0 0 2px rgba(0,0,0,.55); }
+
+    /* welcome bubble: transform/opacity only (smooth), fixed width, words fade in one by one */
     .welcome {
-      position: absolute; left: 50%; top: 16px; z-index: 5; pointer-events: none; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-      max-width: min(88vw, 360px); padding: 9px 20px; border-radius: 9999px; font-weight: 700; font-size: .9375rem; line-height: 1.5; color: #fff;
-      background: linear-gradient(135deg, rgba(10,12,18,.94), rgba(10,12,18,.8));
+      position: absolute; left: 50%; top: 0; z-index: 5; pointer-events: none;
+      display: flex; align-items: center; gap: 9px; max-width: min(90vw, 360px); width: max-content;
+      padding: 9px 18px 9px 20px; border-radius: 9999px; font-weight: 700; font-size: 1rem; line-height: 1.5; color: #fff; text-align: center;
+      background: linear-gradient(135deg, rgba(10,12,18,.96), rgba(18,22,32,.9));
       border: 1.5px solid rgba(var(--glow-rgb, var(--accent-rgb)), .95);
-      box-shadow: 0 0 24px rgba(var(--glow-rgb, var(--accent-rgb)), .6), 0 14px 30px -12px rgba(0,0,0,.85);
-      backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
-      opacity: 0; transform: translate(-50%, 14px) scale(.6);
+      box-shadow: 0 0 22px rgba(var(--glow-rgb, var(--accent-rgb)), .55), 0 12px 26px -12px rgba(0,0,0,.85);
+      opacity: 0; transform: translate(-50%, -50%) scale(.6); will-change: transform, opacity;
     }
-    .welcome::after { content: ""; position: absolute; inset: 0; background: linear-gradient(105deg, transparent 40%, rgba(255,255,255,.22) 50%, transparent 60%); transform: translateX(-130%); }
-    .welcome.show { opacity: 1; transform: translate(-50%, 0) scale(1); animation: welcomeIn .7s cubic-bezier(.2, 1.1, .3, 1.25) both; }
-    .welcome.show::after { animation: welcomeSheen 1.4s ease-in-out .5s 1; }
-    .welcome.hide { opacity: 0; animation: welcomeOut .55s ease-in both; }
-    @keyframes welcomeIn { 0% { opacity: 0; transform: translate(-50%, 16px) scale(.5); filter: blur(6px); } 100% { opacity: 1; transform: translate(-50%, 0) scale(1); filter: blur(0); } }
-    @keyframes welcomeOut { 0% { opacity: 1; transform: translate(-50%, 0) scale(1); } 100% { opacity: 0; transform: translate(-50%, -26px) scale(.82); filter: blur(4px); } }
+    .welcome-dot { position: relative; flex: none; width: 9px; height: 9px; border-radius: 50%; background: #22c55e; }
+    .welcome-dot::after { content: ""; position: absolute; inset: -4px; border-radius: inherit; border: 2px solid #22c55e; animation: fabRing 1.8s ease-out infinite; }
+    #welcomeText { display: block; }
+    .welcome .w { display: inline-block; white-space: pre; animation: wordIn .55s cubic-bezier(.2, .8, .2, 1) backwards; animation-delay: calc(.28s + var(--i, 0) * .1s); }
+    @keyframes wordIn { from { opacity: 0; transform: translateY(9px); } to { opacity: 1; transform: none; } }
+    .welcome::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; background: linear-gradient(105deg, transparent 40%, rgba(255,255,255,.2) 50%, transparent 60%); transform: translateX(-130%); }
+    .welcome.show { opacity: 1; transform: translate(-50%, -50%) scale(1); animation: welcomeIn .6s cubic-bezier(.2, 1, .3, 1.15) both; }
+    .welcome.show::after { animation: welcomeSheen 1.3s ease-in-out .45s 1; }
+    .welcome.hide { opacity: 0; animation: welcomeOut .5s ease-in both; }
+    @keyframes welcomeIn { 0% { opacity: 0; transform: translate(-50%, -50%) translateY(14px) scale(.7); } 100% { opacity: 1; transform: translate(-50%, -50%) scale(1); } }
+    @keyframes welcomeOut { 0% { opacity: 1; transform: translate(-50%, -50%) scale(1); } 100% { opacity: 0; transform: translate(-50%, -50%) translateY(-18px) scale(.88); } }
     @keyframes welcomeSheen { to { transform: translateX(130%); } }
     .logo-stage[data-shape="square"] { --r: 34px; }
     .logo-stage[data-shape="rect"] { --r: 26px; }
@@ -201,10 +230,10 @@
     .logo-stage[data-anim="calm"] .logo-inner::after,
     .logo-stage[data-anim="none"] .logo-ring::before,
     .logo-stage[data-anim="none"] .logo-inner::after { display: none; }
-    .logo-stage[data-anim="none"], .logo-stage[data-anim="none"] .logo-halo, .logo-stage[data-anim="none"] .logo-aura { animation: none; }
+    .logo-stage[data-anim="none"], .logo-stage[data-anim="none"] .logo-halo, .logo-stage[data-anim="none"] .logo-aura, .logo-stage[data-anim="none"] .logo-shadow { animation: none; }
     @keyframes ringSpin { to { transform: rotate(360deg); } }
     @keyframes logoSheen { 0% { transform: translateX(-130%); } 38%, 100% { transform: translateX(130%); } }
-    @keyframes logoPop { from { opacity: 0; transform: scale(.7) translateY(14px); filter: blur(6px); } to { opacity: 1; transform: none; filter: blur(0); } }
+    @keyframes logoPop { from { opacity: 0; transform: scale(.75) translateY(14px); } to { opacity: 1; transform: none; } }
 
     .btn-accent {
       background: var(--accent);
@@ -273,7 +302,7 @@
     @keyframes fabRing { from { opacity: .85; transform: scale(.95); } to { opacity: 0; transform: scale(1.14); } }
 
     @media (prefers-reduced-motion: reduce) {
-      .bg-fx i, .logo-stage, .logo-ring::before, .logo-inner::after, .logo-halo, .logo-aura, .welcome, .ad-fab::before { animation: none !important; }
+      .bg-fx i, .logo-stage, .logo-ring::before, .logo-inner::after, .logo-halo, .logo-aura, .logo-shadow, .logo-sparks i, .welcome, .welcome .w, .welcome-dot::after, .ad-fab::before { animation: none !important; }
       html { scroll-behavior: auto !important; }
     }
 
@@ -359,6 +388,7 @@
     <section class="text-center">
       <div id="logoTrigger" class="logo-stage" data-shape="circle" data-anim="full" aria-label="شعار المنصة">
         <div class="logo-aura"></div>
+        <div class="logo-shadow"></div>
         <div class="logo-halo"></div>
         <div class="logo-ring">
           <div class="logo-inner">
@@ -370,13 +400,14 @@
             <div id="logoFallback" style="display:none;" class="h-full w-full place-items-center bg-[#0B0D12] text-2xl font-extrabold tracking-wider text-[#F2CF4F]">CAR</div>
           </div>
         </div>
+        <div class="logo-sparks" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <div id="welcome" class="welcome" hidden role="status"><i class="welcome-dot" aria-hidden="true"></i><span id="welcomeText" aria-hidden="true"></span></div>
       </div>
 
       <div id="showcaseSlotTop">
         <section id="showcase" class="mt-8 mb-2" hidden aria-label="عرض السيارات">
           <div id="showcaseList" class="space-y-6"></div>
         </section>
-        <div id="welcome" class="welcome" hidden role="status"><span id="welcomeText" aria-hidden="true"></span></div>
       </div>
 
       <div id="heroBadge" class="mt-6 inline-flex items-center gap-2 rounded-full border px-4 py-1.5 text-xs font-semibold surface-card">
@@ -1229,30 +1260,28 @@
       el.classList.remove("show", "hide");
       if (cfg.welcomeShow === false || !msgs.length) { el.hidden = true; return; }
       el.hidden = false;
-      const reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
       const loop = cfg.welcomeMode === "loop";
       let i = 0;
       const step = () => {
         if (run !== welcomeRun) return;
         const m = msgs[i % msgs.length]; i++;
-        const chars = Array.from(m);
-        tx.textContent = ""; el.setAttribute("aria-label", m);
+        const words = m.split(/\s+/).filter(Boolean);
+        tx.textContent = "";
+        words.forEach((w, k) => {
+          const sp = document.createElement("span");
+          sp.className = "w"; sp.style.setProperty("--i", String(k)); sp.textContent = w + (k < words.length - 1 ? " " : "");
+          tx.appendChild(sp);
+        });
+        el.setAttribute("aria-label", m);
         el.classList.remove("hide"); void el.offsetWidth; el.classList.add("show");
-        let k = 0;
-        const type = () => {
+        welcomeTimer = setTimeout(() => {
           if (run !== welcomeRun) return;
-          if (reduce) tx.textContent = m;
-          else if (k <= chars.length) { tx.textContent = chars.slice(0, k).join(""); k++; welcomeTimer = setTimeout(type, k === 1 ? 420 : 38); return; }
-          welcomeTimer = setTimeout(() => {
-            if (run !== welcomeRun) return;
-            el.classList.remove("show"); el.classList.add("hide");
-            if (!loop && i >= msgs.length) return;
-            welcomeTimer = setTimeout(step, i % msgs.length === 0 ? 6000 : 800);
-          }, Math.max(1800, 1300 + m.length * 60));
-        };
-        type();
+          el.classList.remove("show"); el.classList.add("hide");
+          if (!loop && i >= msgs.length) return;
+          welcomeTimer = setTimeout(step, i % msgs.length === 0 ? 6000 : 700);
+        }, 900 + words.length * 100 + Math.max(1700, m.length * 55));
       };
-      welcomeTimer = setTimeout(step, 1300);
+      welcomeTimer = setTimeout(step, 1200);
     }
 
     function applyConfig() {
