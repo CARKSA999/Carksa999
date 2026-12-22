@@ -1551,9 +1551,9 @@
             '<div><div class="text-xs muted-text">رقم التواصل المباشر</div>' +
             '<div class="text-base font-bold tracking-wider" dir="ltr">' + esc(phone) + '</div></div>' +
             '<div class="flex gap-2">' +
-            '<button type="button" class="copy-phone rounded-lg border px-3 py-1.5 text-[0.8125rem] font-semibold" style="border-color: var(--border-soft);">نسخ الرقم</button>' +
-            '<a href="tel:+' + cleanIntl + '" class="rounded-lg border px-3 py-1.5 text-[0.8125rem] font-semibold" style="border-color: var(--border-soft);">اتصال</a>' +
-            '<a href="https://wa.me/' + cleanIntl + '?text=' + adMsg + '" target="_blank" rel="noopener noreferrer" class="btn-accent rounded-lg px-3 py-1.5 text-[0.8125rem] font-bold">مراسلة واتس اب</a>' +
+            '<button type="button" data-track="click-contact-copy" class="copy-phone rounded-lg border px-3 py-1.5 text-[0.8125rem] font-semibold" style="border-color: var(--border-soft);">نسخ الرقم</button>' +
+            '<a data-track="click-contact-call" href="tel:+' + cleanIntl + '" class="rounded-lg border px-3 py-1.5 text-[0.8125rem] font-semibold" style="border-color: var(--border-soft);">اتصال</a>' +
+            '<a data-track="click-contact-wa" href="https://wa.me/' + cleanIntl + '?text=' + adMsg + '" target="_blank" rel="noopener noreferrer" class="btn-accent rounded-lg px-3 py-1.5 text-[0.8125rem] font-bold">مراسلة واتس اب</a>' +
             '</div>';
           row.querySelector(".copy-phone").addEventListener("click", () => copyValue(phone));
           phonesContainer.appendChild(row);
