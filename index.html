@@ -766,7 +766,7 @@
       <section class="space-y-3">
         <h4 class="text-sm font-bold accent-text">علامة مصدر رسائل الواتس</h4>
         <div><label class="lbl">العلامة في الرسالة</label>
-          <select id="cfgSrcTag" class="fld"><option value="light">رمز خفيف في آخر الرسالة (#A4821)</option><option value="clear">سطر واضح: من الموقع + اسم الزر + رمز</option><option value="off">بدون علامة</option></select></div>
+          <select id="cfgSrcTag" class="fld"><option value="off">بدون علامة (الافتراضي)</option><option value="light">رمز خفيف في آخر الرسالة (#A4821)</option><option value="clear">سطر واضح: من الموقع + اسم الزر + رمز</option></select></div>
         <p class="text-xs leading-6 muted-text">أول حرف من الرمز يدلك على الزر: H الزر الرئيسي، A أعلن سيارتك، K الحاسبة، C الشكاوى، F الزر العائم، S سيارة معروضة، W رابط آخر. الأرقام تتغير مع كل ضغطة. الزائر يقدر يشوف الرمز قبل الإرسال لأن واتساب ما يسمح بإخفائه.</p>
       </section>
 
@@ -883,7 +883,7 @@
       logoShape: "circle",
       logoAnim: "full",
       logoGlow: "",
-      srcTag: "light",
+      srcTag: "off",
       glowSource: "image",
       logoFade: "soft",
       logoReflect: "normal",
@@ -1178,7 +1178,7 @@
     const SRC_LETTER = { "click-herowa": "H", "click-calcwa": "K", "click-adwa": "A", "click-complaintwa": "C", "click-adfab": "F", "click-car-whatsapp": "S" };
     const SRC_NAME = { H: "الزر الرئيسي", K: "حاسبة العمولة", A: "أعلن سيارتك", C: "الشكاوى", F: "الزر العائم", S: "سيارة معروضة", W: "رابط آخر" };
     function addSrcTag(href, letter) {
-      const mode = cfg.srcTag === "clear" || cfg.srcTag === "off" ? cfg.srcTag : "light";
+      const mode = cfg.srcTag === "clear" || cfg.srcTag === "light" ? cfg.srcTag : "off";
       if (mode === "off") return href;
       let u;
       try { u = new URL(href); } catch (e) { return href; }
@@ -1863,7 +1863,7 @@
       $("cfgAdWa").value = cfg.adWhatsapp || "";
       $("cfgAdMsg").value = cfg.adMessage || "";
       $("cfgLogoShape").value = ["free", "circle", "square", "rect"].includes(cfg.logoShape) ? cfg.logoShape : "circle";
-      $("cfgSrcTag").value = ["light", "clear", "off"].includes(cfg.srcTag) ? cfg.srcTag : "light";
+      $("cfgSrcTag").value = ["light", "clear", "off"].includes(cfg.srcTag) ? cfg.srcTag : "off";
       $("cfgLogoFade").value = ["none", "soft", "strong"].includes(cfg.logoFade) ? cfg.logoFade : "soft";
       $("cfgLogoReflect").value = ["off", "soft", "normal", "strong"].includes(cfg.logoReflect) ? cfg.logoReflect : "normal";
       $("cfgLogoFloat").value = ["off", "soft", "normal", "strong"].includes(cfg.logoFloat) ? cfg.logoFloat : "normal";
