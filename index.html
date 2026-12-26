@@ -318,7 +318,7 @@
     .car-shade { position: absolute; inset: 3px; border-radius: calc(1.6rem - 3px); pointer-events: none;
       background: linear-gradient(to top, rgba(0,0,0,.5), transparent 36%); }
     .car-dots { position: absolute; bottom: 15px; left: 0; right: 0; display: flex; justify-content: center; gap: 6px; pointer-events: none; }
-    .car-dots i { width: 7px; height: 7px; border-radius: 9999px; background: rgba(255,255,255,.6); transition: all .2s ease; box-shadow: 0 1px 4px rgba(0,0,0,.5); }
+    .car-dots i { width: 7px; height: 7px; border-radius: 9999px; background: rgba(255,255,255,.6); transition: width .2s ease, background-color .2s ease; box-shadow: 0 1px 4px rgba(0,0,0,.5); }
     .car-dots i.on { width: 22px; background: var(--accent); }
     .car-expand { position: absolute; top: 15px; left: 15px; width: 36px; height: 36px; border-radius: 9999px; display: grid; place-items: center;
       background: rgba(0,0,0,.45); color: #fff; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); pointer-events: none; }
@@ -340,7 +340,7 @@
     @media (hover: hover) { .viewer-nav { display: grid; } }
     .viewer-nav.next { left: 16px; } .viewer-nav.prev { right: 16px; }
     .viewer-dots { position: absolute; left: 0; right: 0; bottom: calc(92px + env(safe-area-inset-bottom)); display: flex; justify-content: center; gap: 6px; pointer-events: none; }
-    .viewer-dots i { width: 7px; height: 7px; border-radius: 9999px; background: rgba(255,255,255,.45); transition: all .2s ease; }
+    .viewer-dots i { width: 7px; height: 7px; border-radius: 9999px; background: rgba(255,255,255,.45); transition: width .2s ease, background-color .2s ease; }
     .viewer-dots i.on { width: 22px; background: var(--accent); }
     .viewer-wa { position: absolute; bottom: calc(22px + env(safe-area-inset-bottom)); left: 50%; transform: translateX(-50%); white-space: nowrap;
       display: inline-flex; align-items: center; gap: .6rem; padding: .95rem 1.7rem; border-radius: 9999px; background: #25D366; color: #fff;
@@ -412,6 +412,9 @@
     .adm-foot { position: sticky; bottom: 0; z-index: 4; margin: 0 -1.5rem -1.5rem; padding: .75rem 1.5rem; background: var(--bg-page); border-top: 1px solid var(--border-soft); border-radius: 0 0 1.5rem 1.5rem; }
     .adm-back { position: fixed; left: 50%; top: 14px; transform: translateX(-50%); z-index: 70; border-radius: 9999px; padding: .75rem 1.4rem; font-weight: 700; font-size: .9375rem;
       background: var(--accent); color: var(--on-accent, #09090B); box-shadow: 0 16px 34px -10px rgba(0,0,0,.6); }
+    a, button, .preset-btn { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+    .preset-btn { position: relative; }
+    .preset-btn::after { content: ""; position: absolute; inset: -8px -3px; }
     [hidden] { display: none !important; }
   </style>
 </head>
@@ -506,7 +509,7 @@
       <h2 id="calc-heading" class="mb-3 text-base font-bold">حاسبة العمولة</h2>
       <div class="surface-card mx-auto max-w-xl rounded-2xl p-4">
         <label for="priceInput" class="mb-1.5 block text-[0.8125rem] muted-text">سعر البيع المتوقع</label>
-        <input id="priceInput" type="text" inputmode="numeric" value="100000"
+        <input id="priceInput" type="text" inputmode="numeric" autocomplete="off" spellcheck="false" value="100000"
                class="w-full rounded-xl border bg-transparent px-3 py-2 text-lg font-bold outline-none accent-border">
         <div class="mt-3 flex flex-wrap gap-2">
           <button type="button" data-price="50000" class="preset-btn surface-card rounded-lg px-2.5 py-1 text-[0.8125rem] font-semibold">50 ألف</button>
@@ -595,7 +598,7 @@
     <div class="surface-card w-full max-w-sm rounded-3xl p-6 text-center">
       <h3 class="text-base font-bold">دخول الإدارة</h3>
       <p class="mt-1 text-xs muted-text">أدخل الرقم السري (عربي أو إنجليزي)</p>
-      <input id="pinInput" type="password" inputmode="numeric" placeholder="••••••••••"
+      <input id="pinInput" type="password" inputmode="numeric" autocomplete="off" aria-label="الرقم السري" placeholder="••••••••••"
              class="mt-4 w-full rounded-xl border bg-transparent px-4 py-3 text-center text-lg tracking-widest outline-none accent-border">
       <div class="mt-4 flex gap-2">
         <button id="pinCancel" type="button" class="flex-1 rounded-xl border py-2.5 text-xs font-semibold" style="border-color: var(--border-soft);">إلغاء</button>
@@ -617,14 +620,14 @@
       <section class="space-y-3">
         <h4 class="text-sm font-bold accent-text">المظهر والألوان</h4>
         <div class="grid grid-cols-2 gap-3 sm:grid-cols-4">
-          <div><label class="lbl">الوضع</label><select id="cfgTheme" class="fld"><option value="dark">ليلي</option><option value="light">نهاري</option></select></div>
-          <div><label class="lbl">لون التمييز</label><input id="cfgAccent" type="color" class="fld" style="height:2.5rem;padding:.25rem"></div>
-          <div><label class="lbl">خلفية الليلي</label><input id="cfgBgDark" type="color" class="fld" style="height:2.5rem;padding:.25rem"></div>
-          <div><label class="lbl">خلفية النهاري</label><input id="cfgBgLight" type="color" class="fld" style="height:2.5rem;padding:.25rem"></div>
+          <div><label class="lbl" for="cfgTheme">الوضع</label><select id="cfgTheme" class="fld"><option value="dark">ليلي</option><option value="light">نهاري</option></select></div>
+          <div><label class="lbl" for="cfgAccent">لون التمييز</label><input id="cfgAccent" type="color" class="fld" style="height:2.5rem;padding:.25rem"></div>
+          <div><label class="lbl" for="cfgBgDark">خلفية الليلي</label><input id="cfgBgDark" type="color" class="fld" style="height:2.5rem;padding:.25rem"></div>
+          <div><label class="lbl" for="cfgBgLight">خلفية النهاري</label><input id="cfgBgLight" type="color" class="fld" style="height:2.5rem;padding:.25rem"></div>
         </div>
         <p class="text-xs leading-6 muted-text">لون الخط يتحول أبيض أو أسود تلقائي حسب لون الخلفية اللي تختاره، فما تحتاج تضبطه.</p>
         <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
-          <div><label class="lbl">نوع الخط</label>
+          <div><label class="lbl" for="cfgFont">نوع الخط</label>
             <select id="cfgFont" class="fld">
               <option value="cairo">Cairo (كايرو)</option>
               <option value="tajawal">Tajawal (تجوال)</option>
@@ -648,21 +651,21 @@
         <div class="adm-grp">
           <div class="adm-grp-t">الشكل والحجم</div>
           <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
-            <div><label class="lbl">شكل الشعار</label>
+            <div><label class="lbl" for="cfgLogoShape">شكل الشعار</label>
               <select id="cfgLogoShape" class="fld"><option value="free">حر بدون إطار (الأفخم)</option><option value="circle">دائري</option><option value="square">مربع</option><option value="rect">مستطيل</option></select></div>
             <div><label class="lbl">حجم الشعار: <span id="logoSizeOut">280</span></label><input id="cfgLogoSize" type="range" min="140" max="400" step="10" class="w-full"></div>
-            <div data-free-only><label class="lbl">تلاشي حواف الصورة</label>
+            <div data-free-only><label class="lbl" for="cfgLogoFade">تلاشي حواف الصورة</label>
               <select id="cfgLogoFade" class="fld"><option value="none">حادة</option><option value="soft">ناعمة</option><option value="strong">ناعمة جداً</option></select></div>
-            <div data-free-only><label class="lbl">الانعكاس تحت الشعار</label>
+            <div data-free-only><label class="lbl" for="cfgLogoReflect">الانعكاس تحت الشعار</label>
               <select id="cfgLogoReflect" class="fld"><option value="off">بدون</option><option value="soft">خفيف</option><option value="normal">متوسط</option><option value="strong">قوي</option></select></div>
           </div>
         </div>
         <div class="adm-grp">
           <div class="adm-grp-t">التوهج حول الشعار</div>
           <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
-            <div><label class="lbl">مصدر اللون</label>
+            <div><label class="lbl" for="cfgGlowSource">مصدر اللون</label>
               <select id="cfgGlowSource" class="fld"><option value="image">من الصورة نفسها (تلقائي)</option><option value="accent">من لون التمييز</option><option value="custom">لون أختاره</option></select></div>
-            <div><label class="lbl">قوة التوهج</label>
+            <div><label class="lbl" for="cfgGlowPower">قوة التوهج</label>
               <select id="cfgGlowPower" class="fld"><option value="soft">خفيف</option><option value="normal">متوسط</option><option value="strong">قوي</option></select></div>
             <div id="glowCustomWrap" hidden><label class="lbl">اللون</label><input id="cfgGlow" type="color" class="fld" style="height:2.5rem;padding:.25rem"></div>
           </div>
@@ -670,9 +673,9 @@
         <div class="adm-grp">
           <div class="adm-grp-t">الحركة</div>
           <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
-            <div><label class="lbl">حركة الشعار</label>
+            <div><label class="lbl" for="cfgLogoAnim">حركة الشعار</label>
               <select id="cfgLogoAnim" class="fld"><option value="full">كاملة (حلقة لامعة، شرارات، طفو)</option><option value="calm">هادئة (طفو وتوهج فقط)</option><option value="none">بدون حركة</option></select></div>
-            <div><label class="lbl">ارتفاع الطفو</label>
+            <div><label class="lbl" for="cfgLogoFloat">ارتفاع الطفو</label>
               <select id="cfgLogoFloat" class="fld"><option value="off">ثابت</option><option value="soft">خفيف</option><option value="normal">متوسط</option><option value="strong">عالي</option></select></div>
           </div>
         </div>
@@ -765,7 +768,7 @@
 
       <section class="space-y-3">
         <h4 class="text-sm font-bold accent-text">علامة مصدر رسائل الواتس</h4>
-        <div><label class="lbl">العلامة في الرسالة</label>
+        <div><label class="lbl" for="cfgSrcTag">العلامة في الرسالة</label>
           <select id="cfgSrcTag" class="fld"><option value="off">بدون علامة (الافتراضي)</option><option value="light">رمز خفيف في آخر الرسالة (#A4821)</option><option value="clear">سطر واضح: من الموقع + اسم الزر + رمز</option></select></div>
         <p class="text-xs leading-6 muted-text">أول حرف من الرمز يدلك على الزر: H الزر الرئيسي، A أعلن سيارتك، K الحاسبة، C الشكاوى، F الزر العائم، S سيارة معروضة، W رابط آخر. الأرقام تتغير مع كل ضغطة. الزائر يقدر يشوف الرمز قبل الإرسال لأن واتساب ما يسمح بإخفائه.</p>
       </section>
