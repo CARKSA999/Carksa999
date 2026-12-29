@@ -1893,6 +1893,25 @@
 
     let clickCount = 0;
     let clickTimer = null;
+    /* WhatsApp: on phones open the app directly (skip the wa.me web page); fall back to the web link if the app does not open */
+    function waAppUrl(href) {
+      const m = /^https:\/\/wa\.me\/(\d+)(?:\?(.*))?$/.exec(href || "");
+      return m ? "whatsapp://send?phone=" + m[1] + (m[2] ? "&" + m[2] : "") : "";
+    }
+    document.addEventListener("click", (e) => {
+      const a = e.target.closest && e.target.closest('a[href^="https://wa.me/"]');
+      if (!a || e.defaultPrevented || e.ctrlKey || e.metaKey || e.shiftKey) return;
+      if (!/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)) return;
+      const app = waAppUrl(a.href);
+      if (!app) return;
+      e.preventDefault();
+      let left = false;
+      const onHide = () => { if (document.hidden) left = true; };
+      document.addEventListener("visibilitychange", onHide);
+      setTimeout(() => { document.removeEventListener("visibilitychange", onHide); if (!left && !document.hidden) window.location.href = a.href; }, 1800);
+      window.location.href = app;
+    });
+
     document.getElementById("logoTrigger").addEventListener("click", (ev) => {
       if (ev.target.closest && ev.target.closest(".lk-ic")) return;
       clickCount++;
